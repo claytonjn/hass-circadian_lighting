@@ -1,0 +1,20 @@
+version: 2
+updates:
+  # Keeps the commit SHAs pinned in .github/workflows current. Pull requests
+  # target dev so they follow the normal dev -> main release flow.
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: dev
+    schedule:
+      interval: weekly
+    # Wait a week after a release before proposing it, so a compromised or
+    # broken release has time to be noticed and pulled.
+    cooldown:
+      default-days: 7
+    # Minor and patch bumps arrive as one pull request; major bumps get their
+    # own pull request so each can be checked separately.
+    groups:
+      github-actions:
+        update-types:
+          - minor
+          - patch
